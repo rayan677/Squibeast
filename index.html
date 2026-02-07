@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Prédiction d’abonnés</title>
+  <style>
+    body {
+      background: #111;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+    }
+
+    input {
+      padding: 10px;
+      margin: 5px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #ff0055;
+      color: white;
+    }
+
+    #barre {
+      width: 60%;
+      height: 25px;
+      background: #333;
+      border-radius: 20px;
+      margin: 30px auto;
+      overflow: hidden;
+      display: none;
+    }
+
+    #progression {
+      height: 100%;
+      width: 0%;
+      background: lime;
+      transition: width 0.2s;
+    }
+
+    #resultat {
+      font-size: 22px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🔮 Prédiction d’abonnés 🔮</h1>
+
+  <input id="prenom" placeholder="Prénom">
+  <br>
+  <input id="nom" placeholder="Nom">
+  <br>
+
+  <button onclick="lancer()">Découvrir mon futur</button>
+
+  <div id="barre">
+    <div id="progression"></div>
+  </div>
+
+  <div id="resultat"></div>
+
+  <script>
+    function lancer() {
+      const prenom = document.getElementById("prenom").value;
+      const nom = document.getElementById("nom").value;
+
+      if (prenom === "" || nom === "") {
+        alert("Entre un prénom et un nom 😄");
+        return;
+      }
+
+      document.getElementById("resultat").textContent = "";
+      document.getElementById("barre").style.display = "block";
+
+      let progression = 0;
+      const barre = document.getElementById("progression");
+
+      const interval = setInterval(() => {
+        progression += 5;
+        barre.style.width = progression + "%";
+
+        if (progression >= 100) {
+          clearInterval(interval);
+          afficherResultat(prenom, nom);
+        }
+      }, 100);
+    }
+
+    function afficherResultat(prenom, nom) {
+      const abonnes = Math.floor(Math.random() * 1000000) + 100;
+
+      document.getElementById("resultat").innerHTML =
+        `✨ <b>${prenom} ${nom}</b>, tu auras <b>${abonnes.toLocaleString()}</b> abonnés ! 🚀`;
+    }
+  </script>
+
+</body>
+</html>
